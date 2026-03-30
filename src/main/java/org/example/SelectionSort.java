@@ -3,11 +3,12 @@ package org.example;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class SelectionSort {
+public class SelectionSort implements SortServiceLib{
     private int changeCnt = 0;
 
-    // selection sort 오름차순 예시코드
-    public void selectionSort(ArrayList<Integer> arr) {
+    // selection sort 오름차순
+    @Override
+    public void sort(ArrayList<Integer> arr) {
         changeCnt = 0;
         for (int i = 0; i < arr.size(); i++) {
             for (int j = i + 1; j < arr.size(); j++) {
@@ -28,7 +29,8 @@ public class SelectionSort {
     public static void main(String[] args) {
         SelectionSort sort = new SelectionSort();
         ArrayList<Integer> arr = new ArrayList<>(Arrays.asList(5,2,1,3,1,2,6,9));
-        sort.selectionSort(arr);
+        sort.sort(arr);
         System.out.println(arr);
+        System.out.println(sort.getChangeCnt());
     }
 }
